@@ -1,0 +1,44 @@
+server:
+  port: 8089
+
+spring:
+  profiles:
+    active: dev
+  application:
+    name: wishlist
+  datasource:
+    url: jdbc:mysql://localhost:3306/db_wishlist
+    username: root
+    password:
+  jpa:
+    hibernate:
+      ddl-auto: update
+    show-sql: true
+    properties:
+      hibernate:
+        format_sql: true
+
+logging:
+  level:
+    root: INFO
+    com:
+      wishlist: INFO
+  file:
+    name: logs/wishlist.log
+
+springdoc:
+  api-docs:
+    enabled: true
+  swagger-ui:
+    enabled: true
+    path: /doc/swagger-ui.html
+eureka:
+  client:
+    service-url:
+      defaultZone: http://localhost:8761/eureka/
+
+usuario-service:
+  url: http://localhost:8081/api/v1/usuarios
+
+producto-service:
+  url: http://localhost:8082/api/v1/productos

@@ -1,0 +1,49 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project version="4">
+  <component name="CompilerConfiguration">
+    <annotationProcessing>
+      <profile default="true" name="Default" enabled="true" />
+      <profile name="Maven default annotation processors profile" enabled="true">
+        <sourceOutputDir name="target/generated-sources/annotations" />
+        <sourceTestOutputDir name="target/generated-test-sources/test-annotations" />
+        <outputRelativeToContentRoot value="true" />
+        <module name="eurekaserver" />
+        <module name="gateway" />
+      </profile>
+      <profile name="Annotation profile for wishlist" enabled="true">
+        <sourceOutputDir name="target/generated-sources/annotations" />
+        <sourceTestOutputDir name="target/generated-test-sources/test-annotations" />
+        <outputRelativeToContentRoot value="true" />
+        <processorPath useClasspath="false">
+          <entry name="$MAVEN_REPOSITORY$/org/projectlombok/lombok/1.18.34/lombok-1.18.34.jar" />
+        </processorPath>
+        <module name="envio" />
+        <module name="resena" />
+        <module name="wishlist" />
+        <module name="reclamos" />
+        <module name="pedidos" />
+        <module name="usuarios" />
+        <module name="puntos" />
+        <module name="productos" />
+        <module name="pagos" />
+        <module name="inventario" />
+      </profile>
+    </annotationProcessing>
+  </component>
+  <component name="JavacSettings">
+    <option name="ADDITIONAL_OPTIONS_OVERRIDE">
+      <module name="envio" options="-parameters" />
+      <module name="eurekaserver" options="-parameters" />
+      <module name="gateway" options="-parameters" />
+      <module name="inventario" options="-parameters" />
+      <module name="pagos" options="-parameters" />
+      <module name="pedidos" options="-parameters" />
+      <module name="productos" options="-parameters" />
+      <module name="puntos" options="-parameters" />
+      <module name="reclamos" options="-parameters" />
+      <module name="resena" options="-parameters" />
+      <module name="usuarios" options="-parameters" />
+      <module name="wishlist" options="-parameters" />
+    </option>
+  </component>
+</project>

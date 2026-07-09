@@ -1,0 +1,2 @@
+cl\duoc\fullstack\gateway\ApiGatewayApplication.class
+cl\duoc\fullstack\gateway\filter\JwtValidationGlobalFilter.class

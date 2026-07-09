@@ -1,0 +1,72 @@
+server:
+  port: ${PORT:8080}
+
+spring:
+  application:
+    name: api-gateway
+  cloud:
+    gateway:
+      routes:
+        - id: usuario-service
+          uri: lb://USUARIOS
+          predicates:
+            - Path=/api/v1/usuarios/**
+        - id: auth-service
+          uri: lb://USUARIOS
+          predicates:
+            - Path=/auth/**
+        - id: producto-service
+          uri: lb://PRODUCTOS
+          predicates:
+            - Path=/api/v1/productos/**
+        - id: pedido-service
+          uri: lb://PEDIDOS
+          predicates:
+            - Path=/api/v1/pedidos/**
+        - id: pago-service
+          uri: lb://PAGOS
+          predicates:
+            - Path=/api/v1/pagos/**
+        - id: envio-service
+          uri: lb://ENVIO
+          predicates:
+            - Path=/api/v1/envios/**
+        - id: puntos-service
+          uri: lb://PUNTOS
+          predicates:
+            - Path=/api/v1/puntos/**
+        - id: reclamos-service
+          uri: lb://RECLAMOS
+          predicates:
+            - Path=/api/v1/reclamos/**
+        - id: resenas-service
+          uri: lb://RESENA
+          predicates:
+            - Path=/api/v1/resenas/**
+        - id: wishlist-service
+          uri: lb://WISHLIST
+          predicates:
+            - Path=/api/v1/wishlists/**
+        - id: inventario-service
+          uri: lb://INVENTARIO
+          predicates:
+            - Path=/api/v1/inventario/**
+management:
+  endpoint:
+    gateway:
+      access: read-only
+  endpoints:
+    web:
+      exposure:
+        include: health,info,gateway
+
+eureka:
+  client:
+    service-url:
+      defaultZone: ${EUREKA_URL:http://localhost:8761/eureka/}
+  instance:
+    prefer-ip-address: true
+
+app:
+  jwt:
+    secret: ClaveSuperSeguraJWTParaDuocUC2026SpringBoot
