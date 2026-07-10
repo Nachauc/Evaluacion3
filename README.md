@@ -21,39 +21,58 @@ Impletamos endpoints Restful, validacion de datos y reglas de negocio ,manejo gl
 
 ** Pasos a seguir**
 
----Primero ejecute usuarios,luego ejecute productos, luego pedido 
-y por ultimo envios y pagos.
+-- Primero ejecute usuarios,luego ejecute productos, luego pedido 
+y por ultimo los demas microservicios en el siguiente orden: pagos, envios, puntos, reclamos, resenas, wishlist, inventario, apigateaway, eureka.
 
---Abrir laragon y conectarse a mysql,luego crear las siguientes tablas, usuario, producto,pedido,envios y pagos.
+-- Abrir laragon y conectarse a mysql,luego crear las siguientes tablas en el QUERY:
+CREATE DATABASE db_usuarios_dev;
+CREATE DATABASE db_usuarios_test;
+CREATE DATABASE db_productos_dev;
+CREATE DATABASE db_productos_test;
+CREATE DATABASE db_pedidos_dev;
+CREATE DATABASE db_pedidos_test;
+CREATE DATABASE db_pagos_dev;
+CREATE DATABASE db_pagos_test;
+CREATE DATABASE db_envios_dev;
+CREATE DATABASE db_envios_test;
+CREATE DATABASE db_puntos_dev;
+CREATE DATABASE db_puntos_test;
+CREATE DATABASE db_reclamos_dev;
+CREATE DATABASE db_reclamos_test;
+CREATE DATABASE db_resenas_dev;
+CREATE DATABASE db_resenas_test;
+CREATE DATABASE db_wishlist_dev;
+CREATE DATABASE db_wishlist_test;
+CREATE DATABASE db_inventario_dev;
+CREATE DATABASE db_inventario_test; 
 
---- conectarse a esta direccion desde el postman para hacer el login
-http://localhost:8081/auth/login
- 
-poner el postman en modo POST en body con Json y ingresar lo siguiente
+-- Crear nuestro usuario desde el postman con la siguiente direccion:
+http://localhost:8080/api/v1/usuarios
 
-{
-  "username": "admin",
-  "password": "1234"
+-- y la siguiente estructura en el body con json: 
+-- Vamos a crear a Patroclo como ejemplo
+{   
+    "nombre": "Patroclo",
+    "correo": "holasoypatroclo@correo.cl",
+    "tipoDeUsuario": "ROLE_USER",
+    "password": "MiPasswordSeguro123"
 }
- en el body json debe dar el token que ese tiene que copiar y pegar,
-ir a la pestaña de autorizacion  , seleccionar el Bearer Token y pegar
-asegurar que hizo la conexion y luego ingresar a la url de usuarios.
+-- Una vez confirmada la creacion de usuario mediante el 201 OK
+-- Vamos a conectarnos a esta direccion desde el postman para hacer el login: 
+http://localhost:8080/auth/login
+-- y poner el postman en modo POST en body con json y ingresar lo siguiente
+{
+  "correo": "holasoypatroclo@correo.cl",
+  "password": "MiPasswordSeguro123"
+}
 
-http://localhost:8081/api/v1/usuarios
+-- En el body json debe dar el token que ese tiene que copiar y pegar,
+-- ir a la pestaña de autorizacion  , seleccionar el Bearer Token y pegar
+-- asegurar que hizo la conexion y luego ingresar a la url de usuarios.
 
-poner el postman en post y crear usuario
-    {
-        "id": 1,
-        "nombre": "Patroclo",
-        "correo": "holasoypatroclo@correo.cl",
-        "password": "MiPasswordSeguro123",
-        "tipoDeUsuario": "ROLE_USER"
-
-    }
-
-Luego podemos proceder a hacer el producto , ingrese a esta url  
-http://localhost:8082/api/productos
-poner el postman en post y crear el producto
+-- Luego podemos proceder a hacer el producto , ingrese a esta url  
+http://localhost:8080/api/v1/productos
+-- poner el postman en post y crear el producto
 
 {
   "nombre": "Monitor Gamer 24 pulgadas",
@@ -63,22 +82,19 @@ poner el postman en post y crear el producto
 }
 
 luego debemos generar el pedido , para eso ingresamos esta url en postman
-http://localhost:8083/api/v1/pedidos
+http://localhost:8080/api/v1/pedidos
 
 poner el postman en post y crear pedido 
 
-
-
 {
-        "id": 1,
         "productoId": 1,
         "nombreProducto": "Teclado Mecánico RGB",
         "usuarioId": 1
-    }
+]
 
 
 luego en envios podemos ver el estado de un pedido , usando el siguiente url
-http://localhost:8085/api/v1/envios haciendo un get 
+http://localhost:8080/api/v1/envios haciendo un get 
 
 
 
