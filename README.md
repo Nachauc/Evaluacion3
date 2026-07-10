@@ -93,8 +93,19 @@ poner el postman en post y crear pedido
 ]
 
 
-luego en envios podemos ver el estado de un pedido , usando el siguiente url
-http://localhost:8080/api/v1/envios haciendo un get 
+Debido a que usamos SWAGGER vamos a usar los siguientes enlaces para facilitar el GET POST PUT y DELETE
+los microservicios en orden seria
+
+URL Swagger (local)                                Microservicio
+http://localhost:8082/doc/swagger-ui/index.html    productos
+http://localhost:8083/doc/swagger-ui/index.html    pedidos
+http://localhost:8084/doc/swagger-ui/index.html    pagos
+http://localhost:8085/doc/swagger-ui/index.html    envio
+http://localhost:8086/doc/swagger-ui/index.html    puntos
+http://localhost:8087/doc/swagger-ui/index.html    reclamos
+http://localhost:8088/doc/swagger-ui/index.html    resenas
+http://localhost:8089/doc/swagger-ui/index.html    wishlist
+http://localhost:8090/doc/swagger-ui/index.html    inventario
 
 
 
