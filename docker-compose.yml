@@ -13,8 +13,7 @@ services:
     environment:
       - EUREKA_URL=http://eureka-server:8761/eureka/
       - EUREKA_CLIENT_SERVICEURL_DEFAULTZONE=http://eureka-server:8761/eureka/
-    extra_hosts:
-      - "host.docker.internal:host-gateway"
+
 
   usuarios:
     build: ./usuarios
@@ -25,11 +24,11 @@ services:
     environment:
       - EUREKA_URL=http://eureka-server:8761/eureka/
       - EUREKA_CLIENT_SERVICEURL_DEFAULTZONE=http://eureka-server:8761/eureka/
-      - SPRING_DATASOURCE_URL=jdbc:mysql://host.docker.internal:3306/db_usuarios_dev
+      - SPRING_DATASOURCE_URL=jdbc:mysql://tokaido.proxy.rlwy.net:47276/railway
       - SPRING_DATASOURCE_USERNAME=root
-      - SPRING_DATASOURCE_PASSWORD=
-    extra_hosts:
-      - "host.docker.internal:host-gateway"
+      - SPRING_DATASOURCE_PASSWORD=XaxwEThefFWlFXnJHFHKstQLCmAmtMAm
+
+
 
   productos:
     build: ./productos
@@ -40,11 +39,10 @@ services:
     environment:
       - EUREKA_URL=http://eureka-server:8761/eureka/
       - EUREKA_CLIENT_SERVICEURL_DEFAULTZONE=http://eureka-server:8761/eureka/
-      - SPRING_DATASOURCE_URL=jdbc:mysql://host.docker.internal:3306/db_productos_dev
+      - SPRING_DATASOURCE_URL=jdbc:mysql://tokaido.proxy.rlwy.net:45398/railway
       - SPRING_DATASOURCE_USERNAME=root
-      - SPRING_DATASOURCE_PASSWORD=
-    extra_hosts:
-      - "host.docker.internal:host-gateway"
+      - SPRING_DATASOURCE_PASSWORD=pdGXJlOPdfYLnmmDBeDJcvhANqOUZdBD
+
 
   pedidos:
     build: ./pedidos
@@ -58,11 +56,9 @@ services:
     environment:
       - EUREKA_URL=http://eureka-server:8761/eureka/
       - EUREKA_CLIENT_SERVICEURL_DEFAULTZONE=http://eureka-server:8761/eureka/
-      - SPRING_DATASOURCE_URL=jdbc:mysql://host.docker.internal:3306/db_pedidos_dev
+      - SPRING_DATASOURCE_URL=jdbc:mysql://gondola.proxy.rlwy.net:39047/railway
       - SPRING_DATASOURCE_USERNAME=root
-      - SPRING_DATASOURCE_PASSWORD=
-    extra_hosts:
-      - "host.docker.internal:host-gateway"
+      - SPRING_DATASOURCE_PASSWORD=qvqzQhaLYglHfJlZpWIlSsTvbycjuZQa
 
   pagos:
     build: ./pagos
